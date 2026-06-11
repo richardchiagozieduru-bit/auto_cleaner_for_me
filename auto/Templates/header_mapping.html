@@ -1,0 +1,740 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Header Mapping Tool{% endblock %}
+
+{% block extra_css %}
+<style>
+  .mapping-container {
+    max-width: 1100px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+  }
+
+  .mapping-card {
+    background: radial-gradient(ellipse at center, #a8d8f0 0%, #ffd6a5 100%);
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    padding: 2rem;
+    border: 1px solid #e0e0e0;
+  }
+
+  .mapping-header {
+    text-align: center;
+    margin-bottom: 2rem;
+  }
+
+  .mapping-header h2 {
+    font-size: 1.75rem;
+    font-weight: 600;
+    color: #212529;
+    margin-bottom: 0.5rem;
+  }
+
+  .mapping-header p {
+    color: #6c757d;
+    margin-bottom: 0;
+  }
+
+  .sheet-selector {
+    margin-bottom: 1.5rem;
+  }
+
+  .sheet-selector label {
+    font-weight: 600;
+    color: #344054;
+    margin-bottom: 0.5rem;
+    display: block;
+  }
+
+  .sheet-selector select {
+    width: 100%;
+    max-width: 400px;
+    padding: 0.75rem 1rem;
+    border: 1px solid #d0d5dd;
+    border-radius: 8px;
+    font-size: 1rem;
+    background-color: #fff;
+  }
+
+  .panels-container {
+    display: flex;
+    gap: 1rem;
+    align-items: stretch;
+    margin-bottom: 1.5rem;
+  }
+
+  .panel {
+    flex: 1;
+    background: #fff;
+    border-radius: 8px;
+    border: 1px solid #d0d5dd;
+    overflow: hidden;
+  }
+
+  .panel-header {
+    background: #f8f9fa;
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid #d0d5dd;
+    font-weight: 600;
+    color: #344054;
+  }
+
+  .panel-header .count {
+    color: #6c757d;
+    font-weight: normal;
+    font-size: 0.9rem;
+  }
+
+  .panel-body {
+    max-height: 300px;
+    overflow-y: auto;
+    padding: 0;
+  }
+
+  .panel-item {
+    padding: 0.6rem 1rem;
+    border-bottom: 1px solid #f0f0f0;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: background-color 0.2s;
+  }
+
+  .panel-item:hover {
+    background-color: #f8f9fa;
+  }
+
+  .panel-item.selected {
+    background-color: #e9f5ff;
+    border-left: 3px solid #0d6efd;
+  }
+
+  .panel-item input[type="radio"] {
+    margin: 0;
+  }
+
+  .panel-item label {
+    margin: 0;
+    cursor: pointer;
+    flex: 1;
+  }
+
+  .arrow-buttons {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0 0.5rem;
+  }
+
+  .arrow-btn {
+    width: 50px;
+    height: 40px;
+    border: 1px solid #d0d5dd;
+    background: #fff;
+    border-radius: 6px;
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .arrow-btn:hover {
+    background: #0d6efd;
+    color: #fff;
+    border-color: #0d6efd;
+  }
+
+  .arrow-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  .current-mappings {
+    background: #fff;
+    border-radius: 8px;
+    border: 1px solid #d0d5dd;
+    margin-bottom: 1.5rem;
+  }
+
+  .current-mappings-header {
+    background: #f8f9fa;
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid #d0d5dd;
+    font-weight: 600;
+    color: #344054;
+  }
+
+  .current-mappings-body {
+    padding: 0.5rem;
+    min-height: 60px;
+  }
+
+  .mapping-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: #e9f5ff;
+    border: 1px solid #b8daff;
+    border-radius: 20px;
+    padding: 0.4rem 0.8rem;
+    margin: 0.25rem;
+    font-size: 0.875rem;
+  }
+
+  .mapping-tag .arrow {
+    color: #0d6efd;
+  }
+
+  .mapping-tag .remove-btn {
+    background: none;
+    border: none;
+    color: #dc3545;
+    cursor: pointer;
+    padding: 0;
+    font-size: 1rem;
+    line-height: 1;
+  }
+
+  .mapping-tag .remove-btn:hover {
+    color: #a71d2a;
+  }
+
+  .empty-state {
+    color: #6c757d;
+    text-align: center;
+    padding: 1rem;
+    font-style: italic;
+  }
+
+  .action-buttons {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .btn-save {
+    background: #0d6efd;
+    color: white;
+    border: none;
+    padding: 0.85rem 2rem;
+    border-radius: 8px;
+    font-weight: 500;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    cursor: pointer;
+  }
+
+  .btn-save:hover {
+    background: #0b5ed7;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(13, 110, 253, 0.3);
+  }
+
+  .btn-save:disabled {
+    background: #6c757d;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+  }
+
+  .btn-skip {
+    background: #f8f9fa;
+    color: #212529;
+    border: 1px solid #d0d5dd;
+    padding: 0.85rem 2rem;
+    border-radius: 8px;
+    font-weight: 500;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    cursor: pointer;
+  }
+
+  .btn-skip:hover {
+    background: #e9ecef;
+  }
+
+  /* Confirmation Modal */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0,0,0,0.5);
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .modal-overlay.show {
+    display: flex;
+  }
+
+  .modal-content {
+    background: #fff;
+    border-radius: 12px;
+    padding: 2rem;
+    max-width: 500px;
+    width: 90%;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+  }
+
+  .modal-content h3 {
+    margin-bottom: 1rem;
+    color: #212529;
+  }
+
+  .modal-content p {
+    color: #6c757d;
+    margin-bottom: 1.5rem;
+  }
+
+  .modal-buttons {
+    display: flex;
+    justify-content: flex-end;
+    gap: 1rem;
+  }
+
+  .all-mapped-notice {
+    background: #d1e7dd;
+    border: 1px solid #a3cfbb;
+    border-radius: 8px;
+    padding: 1.5rem;
+    text-align: center;
+    margin-bottom: 1.5rem;
+  }
+
+  .all-mapped-notice i {
+    font-size: 2rem;
+    color: #198754;
+    margin-bottom: 0.5rem;
+  }
+
+  .all-mapped-notice h4 {
+    color: #198754;
+    margin-bottom: 0.5rem;
+  }
+
+  .all-mapped-notice p {
+    color: #0f5132;
+    margin-bottom: 0;
+  }
+
+  .search-box {
+    margin-bottom: 0.5rem;
+    padding: 0.5rem 1rem;
+  }
+
+  .search-box input {
+    width: 100%;
+    padding: 0.5rem;
+    border: 1px solid #d0d5dd;
+    border-radius: 4px;
+    font-size: 0.875rem;
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="mapping-container">
+  <div class="mapping-card">
+    <div class="mapping-header">
+      <i class="fas fa-exchange-alt fa-2x mb-3" style="color: #0d6efd;"></i>
+      <h2>Header Mapping Tool</h2>
+      <p>Map unrecognized headers to their canonical names</p>
+    </div>
+
+    {% if not has_unrecognized %}
+    <!-- All headers are recognized -->
+    <div class="all-mapped-notice">
+      <i class="fas fa-check-circle"></i>
+      <h4>All Headers Recognized!</h4>
+      <p>All headers in your file match known mappings. Processing will continue automatically.</p>
+    </div>
+    <div class="action-buttons" style="justify-content: center; gap: 1rem;">
+      <button type="button" class="btn-skip" onclick="cancelUpload()">
+        <i class="fas fa-times me-2"></i>Cancel Upload
+      </button>
+      <button type="button" class="btn-save" onclick="continueProcessing()">
+        <i class="fas fa-arrow-right me-2"></i>Continue Processing
+      </button>
+    </div>
+    {% else %}
+
+    <!-- Sheet Selector -->
+    <div class="sheet-selector">
+      <label for="sheetSelect"><i class="fas fa-file-excel me-2"></i>Select Sheet:</label>
+      <select id="sheetSelect" onchange="loadSheetData(this.value)">
+        {% for sheet in sheets_data %}
+        <option value="{{ sheet.cleaned_name }}" {% if forloop.first %}selected{% endif %}>
+          {{ sheet.display_name }} ({{ sheet.unrecognized_count }} unrecognized)
+        </option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <!-- Two Panel Layout -->
+    <div class="panels-container">
+      <!-- Left Panel: Unrecognized Headers -->
+      <div class="panel">
+        <div class="panel-header">
+          <i class="fas fa-question-circle me-2" style="color: #dc3545;"></i>
+          Unrecognized Headers <span class="count" id="unrecognizedCount">(0)</span>
+        </div>
+        <div class="search-box">
+          <input type="text" id="leftSearch" placeholder="Search..." oninput="filterPanel('left')">
+        </div>
+        <div class="panel-body" id="leftPanel">
+          <!-- Populated by JavaScript -->
+        </div>
+      </div>
+
+      <!-- Arrow Buttons -->
+      <div class="arrow-buttons">
+        <button type="button" class="arrow-btn" id="mapBtn" onclick="createMapping()" title="Create Mapping" disabled>
+          <i class="fas fa-arrow-right"></i>
+        </button>
+        <button type="button" class="arrow-btn" id="unmapBtn" onclick="removeLastMapping()" title="Remove Last Mapping" disabled>
+          <i class="fas fa-arrow-left"></i>
+        </button>
+      </div>
+
+      <!-- Right Panel: Canonical Keys -->
+      <div class="panel">
+        <div class="panel-header">
+          <i class="fas fa-list me-2" style="color: #198754;"></i>
+          Canonical Keys <span class="count" id="canonicalCount">(0)</span>
+        </div>
+        <div class="search-box">
+          <input type="text" id="rightSearch" placeholder="Search..." oninput="filterPanel('right')">
+        </div>
+        <div class="panel-body" id="rightPanel">
+          <!-- Populated by JavaScript -->
+        </div>
+      </div>
+    </div>
+
+    <!-- Current Mappings Display -->
+    <div class="current-mappings">
+      <div class="current-mappings-header">
+        <i class="fas fa-link me-2"></i>Current Mappings
+      </div>
+      <div class="current-mappings-body" id="currentMappings">
+        <div class="empty-state">No mappings created yet. Select items from both panels and click the arrow.</div>
+      </div>
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="action-buttons">
+      <button type="button" class="btn-skip" onclick="cancelUpload()">
+        <i class="fas fa-times me-2"></i>Cancel Upload
+      </button>
+      <button type="button" class="btn-skip" onclick="skipMapping()" style="margin-left: auto;">
+        <i class="fas fa-forward me-2"></i>Skip &amp; Use Fuzzy Matching
+      </button>
+      <button type="button" class="btn-save" id="saveBtn" onclick="showConfirmDialog()" disabled>
+        <i class="fas fa-save me-2"></i>Save &amp; Continue Processing
+      </button>
+    </div>
+    {% endif %}
+  </div>
+</div>
+
+<!-- Confirmation Modal -->
+<div class="modal-overlay" id="confirmModal">
+  <div class="modal-content">
+    <h3><i class="fas fa-exclamation-triangle me-2" style="color: #ffc107;"></i>Confirm Mapping</h3>
+    <p>This will permanently add the new header mappings to the system. Are you sure you want to continue?</p>
+    <div id="mappingSummary" style="background: #f8f9fa; padding: 1rem; border-radius: 8px; margin-bottom: 1rem; max-height: 150px; overflow-y: auto;">
+      <!-- Populated by JavaScript -->
+    </div>
+    <div class="modal-buttons">
+      <button type="button" class="btn-skip" onclick="hideConfirmDialog()">Cancel</button>
+      <button type="button" class="btn-save" onclick="saveMappings()">
+        <i class="fas fa-check me-2"></i>Confirm & Save
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+// Data passed from Django
+const sessionId = {{ session_id }};
+const sheetsData = {{ sheets_data_json|safe }};
+
+// State
+let currentSheet = null;
+let selectedLeft = null;
+let selectedRight = null;
+let pendingMappings = [];  // [{original: 'header', canonical: 'KEY', dict_name: 'consu_mapping'}]
+
+// Initialize on page load
+document.addEventListener('DOMContentLoaded', function() {
+  if (sheetsData && sheetsData.length > 0) {
+    loadSheetData(sheetsData[0].cleaned_name);
+  }
+});
+
+function loadSheetData(cleanedName) {
+  currentSheet = sheetsData.find(s => s.cleaned_name === cleanedName);
+  if (!currentSheet) return;
+
+  // Clear selections
+  selectedLeft = null;
+  selectedRight = null;
+  updateArrowButtons();
+
+  // Populate left panel (unrecognized headers)
+  const leftPanel = document.getElementById('leftPanel');
+  leftPanel.innerHTML = '';
+  
+  // Filter out already-mapped headers
+  const mappedOriginals = pendingMappings
+    .filter(m => m.dict_name === currentSheet.dict_name)
+    .map(m => m.original.toLowerCase());
+  
+  const unmappedHeaders = currentSheet.unrecognized_headers.filter(
+    h => !mappedOriginals.includes(h.toLowerCase())
+  );
+  
+  unmappedHeaders.forEach((header, idx) => {
+    const div = document.createElement('div');
+    div.className = 'panel-item';
+    div.dataset.value = header;
+    div.innerHTML = `
+      <input type="radio" name="leftItem" id="left_${idx}" value="${header}">
+      <label for="left_${idx}">${header}</label>
+    `;
+    div.onclick = () => selectLeft(header, div);
+    leftPanel.appendChild(div);
+  });
+  
+  document.getElementById('unrecognizedCount').textContent = `(${unmappedHeaders.length})`;
+
+  // Populate right panel (canonical keys)
+  const rightPanel = document.getElementById('rightPanel');
+  rightPanel.innerHTML = '';
+  
+  currentSheet.canonical_keys.forEach((key, idx) => {
+    const div = document.createElement('div');
+    div.className = 'panel-item';
+    div.dataset.value = key;
+    div.innerHTML = `
+      <input type="radio" name="rightItem" id="right_${idx}" value="${key}">
+      <label for="right_${idx}">${key}</label>
+    `;
+    div.onclick = () => selectRight(key, div);
+    rightPanel.appendChild(div);
+  });
+  
+  document.getElementById('canonicalCount').textContent = `(${currentSheet.canonical_keys.length})`;
+}
+
+function selectLeft(value, element) {
+  document.querySelectorAll('#leftPanel .panel-item').forEach(el => el.classList.remove('selected'));
+  element.classList.add('selected');
+  element.querySelector('input').checked = true;
+  selectedLeft = value;
+  updateArrowButtons();
+}
+
+function selectRight(value, element) {
+  document.querySelectorAll('#rightPanel .panel-item').forEach(el => el.classList.remove('selected'));
+  element.classList.add('selected');
+  element.querySelector('input').checked = true;
+  selectedRight = value;
+  updateArrowButtons();
+}
+
+function updateArrowButtons() {
+  document.getElementById('mapBtn').disabled = !(selectedLeft && selectedRight);
+  document.getElementById('unmapBtn').disabled = pendingMappings.length === 0;
+  document.getElementById('saveBtn').disabled = pendingMappings.length === 0;
+}
+
+function createMapping() {
+  if (!selectedLeft || !selectedRight || !currentSheet) return;
+
+  // Add to pending mappings
+  pendingMappings.push({
+    original: selectedLeft,
+    canonical: selectedRight,
+    dict_name: currentSheet.dict_name
+  });
+
+  // Update UI
+  renderMappings();
+  
+  // Remove from left panel
+  const leftItems = document.querySelectorAll('#leftPanel .panel-item');
+  leftItems.forEach(item => {
+    if (item.dataset.value === selectedLeft) {
+      item.remove();
+    }
+  });
+
+  // Update count
+  const remaining = document.querySelectorAll('#leftPanel .panel-item').length;
+  document.getElementById('unrecognizedCount').textContent = `(${remaining})`;
+
+  // Clear selection
+  selectedLeft = null;
+  selectedRight = null;
+  document.querySelectorAll('.panel-item.selected').forEach(el => el.classList.remove('selected'));
+  updateArrowButtons();
+}
+
+function removeMapping(index) {
+  const removed = pendingMappings.splice(index, 1)[0];
+  renderMappings();
+  
+  // Re-add to left panel if same sheet
+  if (currentSheet && removed.dict_name === currentSheet.dict_name) {
+    loadSheetData(currentSheet.cleaned_name);
+  }
+  
+  updateArrowButtons();
+}
+
+function removeLastMapping() {
+  if (pendingMappings.length > 0) {
+    removeMapping(pendingMappings.length - 1);
+  }
+}
+
+function renderMappings() {
+  const container = document.getElementById('currentMappings');
+  
+  if (pendingMappings.length === 0) {
+    container.innerHTML = '<div class="empty-state">No mappings created yet. Select items from both panels and click the arrow.</div>';
+    return;
+  }
+
+  container.innerHTML = pendingMappings.map((m, idx) => `
+    <span class="mapping-tag">
+      <strong>${m.original}</strong>
+      <span class="arrow">→</span>
+      <strong>${m.canonical}</strong>
+      <button type="button" class="remove-btn" onclick="removeMapping(${idx})" title="Remove">
+        <i class="fas fa-times"></i>
+      </button>
+    </span>
+  `).join('');
+}
+
+function filterPanel(side) {
+  const searchValue = document.getElementById(side === 'left' ? 'leftSearch' : 'rightSearch').value.toLowerCase();
+  const panel = document.getElementById(side === 'left' ? 'leftPanel' : 'rightPanel');
+  
+  panel.querySelectorAll('.panel-item').forEach(item => {
+    const value = item.dataset.value.toLowerCase();
+    item.style.display = value.includes(searchValue) ? 'flex' : 'none';
+  });
+}
+
+function showConfirmDialog() {
+  const summary = document.getElementById('mappingSummary');
+  summary.innerHTML = pendingMappings.map(m => 
+    `<div style="margin-bottom: 0.5rem;"><code>${m.original}</code> → <code>${m.canonical}</code></div>`
+  ).join('');
+  document.getElementById('confirmModal').classList.add('show');
+}
+
+function hideConfirmDialog() {
+  document.getElementById('confirmModal').classList.remove('show');
+}
+
+function saveMappings() {
+  hideConfirmDialog();
+
+  // Show loading state
+  const saveBtn = document.getElementById('saveBtn');
+  saveBtn.disabled = true;
+  saveBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Saving...';
+
+  // Send to server
+  fetch('{% url "auto:header_mapping_save" %}', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'X-CSRFToken': '{{ csrf_token }}'
+    },
+    body: JSON.stringify({
+      session_id: sessionId,
+      mappings: pendingMappings
+    })
+  })
+  .then(response => response.json())
+  .then(data => {
+    console.log('Response data:', data);
+    console.log('Redirect URL:', data.redirect_url);
+    if (data.success) {
+      // Redirect to continue processing
+      allowNavigate = true;
+      window.location.href = data.redirect_url;
+    } else {
+      alert('Error: ' + data.message);
+      saveBtn.disabled = false;
+      saveBtn.innerHTML = '<i class="fas fa-save me-2"></i>Save & Continue Processing';
+    }
+  })
+  .catch(error => {
+    console.error('Error:', error);
+    alert('An error occurred while saving. Please try again.');
+    saveBtn.disabled = false;
+    saveBtn.innerHTML = '<i class="fas fa-save me-2"></i>Save & Continue Processing';
+  });
+}
+
+function skipMapping() {
+  allowNavigate = true;
+  window.location.href = '{% url "auto:header_mapping_skip" session_id=session_id %}';
+}
+
+function continueProcessing() {
+  allowNavigate = true;
+  window.location.href = '{% url "auto:header_mapping_skip" session_id=session_id %}';
+}
+
+// ─── Cancel Upload ─────────────────────────────────────────────────────────
+let allowNavigate = false;
+
+function cancelUpload() {
+  if (!confirm('Cancel this upload? The session will be discarded and you will be taken to the dashboard.')) return;
+
+  allowNavigate = true;
+
+  fetch('/auto/api/cancel-upload/' + sessionId + '/', {
+    method: 'POST',
+    headers: {
+      'X-CSRFToken': '{{ csrf_token }}',
+      'Content-Type': 'application/json'
+    }
+  })
+  .then(r => r.json())
+  .then(data => {
+    if (data.success) {
+      window.location.href = '/auto/dashboard/';
+    } else {
+      alert('Cancel failed: ' + (data.error || 'Unknown error'));
+      allowNavigate = false;
+    }
+  })
+  .catch(err => {
+    alert('Network error while cancelling. Please try again.');
+    allowNavigate = false;
+    console.error('Cancel error:', err);
+  });
+}
+
+// Warn user if they try to close / navigate away via browser controls
+window.addEventListener('beforeunload', function (e) {
+  if (allowNavigate) return;       // explicit action — let it pass
+  e.preventDefault();
+  e.returnValue = '';              // required for Chrome to show the prompt
+});
+</script>
+{% endblock %}

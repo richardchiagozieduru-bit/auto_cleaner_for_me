@@ -1,0 +1,353 @@
+{
+  "_meta": {
+    "description": "User-added header mappings. Base mappings remain in map.py (read-only).",
+    "last_modified": "2026-05-06T11:28:34.562769",
+    "last_modified_by": "unknown"
+  },
+  "credit_mapping": {
+    "MATURITYDATE": [
+      "maturutydate"
+    ],
+    "ACCOUNTNUMBER": [
+      "loanaccount",
+      "nubanno"
+    ],
+    "CREDITLIMIT": [
+      "principalamount",
+      "creditlimitfacilityamount",
+      "creditlimitamount"
+    ],
+    "OUTSTANDINGBALANCE": [
+      "totaloustandingprincipalbalance",
+      "outstandingbal",
+      "overdueoutstandinginstallment"
+    ],
+    "AVAILEDLIMIT": [
+      "loanfacility",
+      "loanfacilityamountavailedcreditlimit",
+      "loanamountavailedamount",
+      "loanamountavailbal"
+    ],
+    "LASTPAYMENTDATE": [
+      "lastrepaymentamount",
+      "lastpaiddate",
+      "lastrepyamentdate",
+      "lastpaydate",
+      "lastdateofrepayment",
+      "repaymentdate",
+      "lastpmtdate"
+    ],
+    "CONSENTSTATUS": [
+      "conscentstatus",
+      "cosentstatus"
+    ],
+    "ACCOUNTSTATUS": [
+      "loanaccountstatus"
+    ],
+    "LASTPAYMENTAMOUNT": [
+      "lastpaidamount",
+      "repaymentamount",
+      "lastpmtamt"
+    ],
+    "LOANEFFECTIVEDATE": [
+      "dateofloandisbursementloaneffectivedate",
+      "dateloandisbursed"
+    ],
+    "LOANSECURITYSTATUS": [
+      "loansecurity",
+      "securitystatus",
+      "loansecstatus",
+      "loansecurtystatus"
+    ],
+    "LEGALCHALLENGESTATUS": [
+      "legalchallstatus",
+      "legalstatus"
+    ],
+    "DAYSINARREARS": [
+      "daysarrears",
+      "distressdays"
+    ],
+    "OVERDUEAMOUNT": [
+      "overdueamt"
+    ],
+    "INSTALMENTAMOUNT": [
+      "instamount",
+      "instalmentamountj1"
+    ],
+    "COLLATERALDETAILS": [
+      "collateralinformation",
+      "collateralstatus"
+    ]
+  },
+  "consu_mapping": {
+    "PRIMARYADDRESSLINE2": [
+      "primaryaddress2",
+      "primaryaddressline11"
+    ],
+    "PRIMARYADDRESSCITY": [
+      "primarycity"
+    ],
+    "PASSPORTNUMBER": [
+      "passsportnumber"
+    ],
+    "SECONDARYADDRESSCOUNTRY": [
+      "secondarycountry"
+    ],
+    "BORROWERTYPE": [
+      "borrowtype"
+    ],
+    "BUSINESSCATEGORY": [
+      "businesscategories",
+      "buscategory"
+    ],
+    "EMPLOYERCOUNTRY": [
+      "employeecountry"
+    ],
+    "PRIMARYADDRESSLINE1": [
+      "primaryadderss1"
+    ],
+    "WORKTELEPHONE": [
+      "workphonenumber",
+      "mobileno"
+    ],
+    "SPOUSESURNAME": [
+      "spousesurnamename"
+    ],
+    "SECONDARYADDRESSCITYLGA": [
+      "secondarycity",
+      "secondarycitylga"
+    ],
+    "SECONDARYADDRESSSTATE": [
+      "secondarystate"
+    ],
+    "DRIVERSLICENSENUMBER": [
+      "dln"
+    ],
+    "EMPLOYMENTSTATUS": [
+      "employementstatus"
+    ],
+    "TAXID": [
+      "taxidifany"
+    ],
+    "EMPLOYERNAME": [
+      "employernameifany",
+      "nameofemployer"
+    ],
+    "EMPLOYERCITY": [
+      "employercitylga"
+    ],
+    "SECONDARYADDRESSLINE1": [
+      "secondaryaddress1"
+    ],
+    "SECONDARYADDRESSLINE2": [
+      "secondaryaddress2"
+    ],
+    "EMPLOYERADDRESSLINE1": [
+      "employeraddressline",
+      "employeraddressline11"
+    ],
+    "EMPLOYERADDRESSLINE2": [
+      "employeraddressline21"
+    ],
+    "NATIONALIDENTITYNUMBER": [
+      "nationalidgosifechukwunumber"
+    ]
+  },
+  "prin_mapping": {
+    "PRINCIPALOFFICER1PRIMARYADDRESSLINE1": [
+      "primiaryaddressline1",
+      "primaryaddress1",
+      "primaryaddress11"
+    ],
+    "PRINCIPALOFFICER1PRIMARYADDRESSLINE2": [
+      "primiaryaddressline2",
+      "primaryaddress21"
+    ],
+    "PRINCIPALOFFICER1DRIVERSLICENSENUMBER": [
+      "driverlicenseno"
+    ],
+    "PRINCIPALOFFICER1PHONENUMBER": [
+      "mobilenumber"
+    ],
+    "PRINCIPALOFFICER1SURNAME": [
+      "principalofficer1surename",
+      "officer1surname1"
+    ],
+    "PRINCIPALOFFICER2SURNAME": [
+      "principalofficer1surname2",
+      "officer2surname2"
+    ],
+    "PRINCIPALOFFICER2FIRSTNAME": [
+      "principalofficer1firstname2",
+      "officer2firstname2"
+    ],
+    "PRINCIPALOFFICER2MIDDLENAME": [
+      "principalofficer1middlename2",
+      "officer2middlename2"
+    ],
+    "PRINCIPALOFFICER1FIRSTNAME": [
+      "officer1firstname1"
+    ],
+    "PRINCIPALOFFICER1MIDDLENAME": [
+      "officer1middlename1"
+    ],
+    "PRINCIPALOFFICER2PRIMARYADDRESSLINE1": [
+      "primaryaddress12"
+    ],
+    "PRINCIPALOFFICER2PRIMARYADDRESSLINE2": [
+      "primaryaddress22"
+    ],
+    "PRINCIPALOFFICER2DRIVERSLISCENCENUMBER": [
+      "driversliscenseno2"
+    ],
+    "PRINCIPALOFFICER2PHONENUMBER": [
+      "phoneno2"
+    ]
+  },
+  "comm_mapping": {
+    "BUSINESSCATEGORY": [
+      "businesscategorytype"
+    ],
+    "SECONDARYADDRESSLINE1": [
+      "secondaryofficeaddressline1",
+      "secaddress1"
+    ],
+    "SECONDARYADDRESSLINE2": [
+      "secondaryofficeaddressline2",
+      "secaddress2"
+    ],
+    "SECONDARYADDRESSCOUNTRY": [
+      "seccountry"
+    ],
+    "SECONDARYPHONENUMBER": [
+      "secphoneno",
+      "phone"
+    ],
+    "BUSINESSREGISTRATIONNUMBER": [
+      "businesidentificationnumberrcnumber",
+      "businesid",
+      "rcno",
+      "businesidentificationnumberrcno",
+      "registrationno"
+    ],
+    "DATEOFINCORPORATION": [
+      "dateincorporated"
+    ],
+    "PRIMARYPHONENUMBER": [
+      "mobilenumber"
+    ],
+    "TAXID": [
+      "taxgrpid"
+    ]
+  },
+  "guar_mapping": {
+    "GUARANTORGENDER": [
+      "gurantorsgender"
+    ],
+    "GUARANTORPRIMARYADDRESSLINE1": [
+      "guarantorsaddress1",
+      "primaryaddressline1",
+      "primaryaddress1"
+    ],
+    "GUARANTORPRIMARYADDRESSLINE2": [
+      "guarantorsaddress2",
+      "primaryaddressline2",
+      "primaryaddress2"
+    ],
+    "GUARANTORPRIMARYADDRESSCITYLGA": [
+      "guarantorsaddresscitylga",
+      "guarantorsprimarycitylga",
+      "primarycitylga",
+      "lga"
+    ],
+    "GUARANTORPRIMARYADDRESSSTATE": [
+      "guarantorsstate",
+      "primarystate",
+      "state"
+    ],
+    "GUARANTORPRIMARYPHONENUMBER": [
+      "guarantorsphonenumber",
+      "mobilephone1",
+      "phone",
+      "guarantorphoneno"
+    ],
+    "CUSTOMERSACCOUNTNUMBER": [
+      "customeraccountnumber"
+    ],
+    "GUARANTORBVN": [
+      "guarantorsbvnnumber",
+      "bvn"
+    ],
+    "GUARANTOREMAIL": [
+      "guarntorsemailaddress",
+      "emailaddress",
+      "email"
+    ],
+    "INDIVIDUALGUARANTORFIRSTNAME": [
+      "indiviualguarantorsfirstname"
+    ],
+    "INDIVIDUALGUARNTORMIDDLENAME": [
+      "indiviualguarantorsmiddlename"
+    ],
+    "GUARANTORDRIVERSLICENCENUMBER": [
+      "driverslicencenumber",
+      "guarantordriverlicensenumber"
+    ],
+    "GUARANTORPRIMARYADDRESSCOUNTRY": [
+      "primarycountry",
+      "country"
+    ],
+    "GUARANTEESTATUSOFLOAN": [
+      "guarantorsstatus",
+      "guaranteestatus"
+    ],
+    "TYPEOFGUARANTEE": [
+      "type"
+    ],
+    "GUARANTORDATEOFBIRTHINCORPORATION": [
+      "dateofbirthincorporation",
+      "dateincorporated"
+    ],
+    "GUARNATORINTLPASSPORTNUMBER": [
+      "internationalpassportnumber"
+    ],
+    "GUARANTORNATIONALIDNUMBER": [
+      "nationalid",
+      "guarantorsnin"
+    ],
+    "INDIVIDUALGUARANTORSURNAME": [
+      "guarantorname"
+    ]
+  },
+  "consumer_merged_mapping": {
+    "LASTPAYMENTDATE": [
+      "lastpaiddate"
+    ],
+    "LASTPAYMENTAMOUNT": [
+      "lastpaidamount"
+    ],
+    "LOANEFFECTIVEDATE": [
+      "dateofloandisbursementloaneffectivedate"
+    ],
+    "WORKTELEPHONE": [
+      "workphonenumber"
+    ],
+    "SPOUSESURNAME": [
+      "spousesurnamename"
+    ],
+    "COLLATERALDETAILS": [
+      "collateralinformation"
+    ],
+    "GUARNATORINTLPASSPORTNUMBER": [
+      "guarnatorsintlpassportnumber"
+    ]
+  },
+  "commercial_merged_mapping": {
+    "OUTSTANDINGBALANCE": [
+      "outstandingbalancengn"
+    ],
+    "CURRENCY": [
+      "loanfacilitycurrency"
+    ]
+  }
+}
