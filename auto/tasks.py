@@ -60,6 +60,11 @@ from .views import (
     transform_to_commercial, transform_to_consumer,
 )
 from .header_detection import find_header_row
+from .identifier_utils import (
+    apply_identifier_preservation,
+    extract_identifier_columns,
+    patch_chunk_identifier_columns,
+)
 
 
 # Constants for chunked processing
@@ -624,6 +629,17 @@ def process_large_sheet_chunked(file_path, sheet_name, cleaned_name, chunk_size=
     
     logger.info(f"[CHUNKED PROCESSING] Header detected at row {header_row} (1-indexed: {header_row_1indexed})")
 
+    # Extract identifier column values ONCE from the raw xlsx (before chunking)
+    # This reads format masks from xl/styles.xml to reconstruct leading zeros
+    id_values, id_audit = extract_identifier_columns(file_path, sheet_name, header_row)
+    logger.info(
+        f"[CHUNKED PROCESSING] Identifier extraction for '{sheet_name}': "
+        f"preserved={id_audit.get('preserved',0)}, "
+        f"reconstructed_mask={id_audit.get('reconstructed_mask',0)}, "
+        f"reconstructed_contract={id_audit.get('reconstructed_contract',0)}, "
+        f"unresolved={id_audit.get('unresolved',0)}"
+    )
+
     # Open workbook in read-only mode for memory efficiency
     workbook = openpyxl.load_workbook(file_path, read_only=True, data_only=True)
     sheet = workbook[sheet_name]
@@ -634,6 +650,7 @@ def process_large_sheet_chunked(file_path, sheet_name, cleaned_name, chunk_size=
     
     chunk_data = []
     chunk_number = 0
+    global_row_offset = 0  # Tracks position across chunks for identifier patching
     
     # Iterate through rows starting from data row (skip header and any rows before it)
     for row_index, row in enumerate(sheet.iter_rows(min_row=data_start_row), start=1):
@@ -652,6 +669,10 @@ def process_large_sheet_chunked(file_path, sheet_name, cleaned_name, chunk_size=
             for col in chunk_df.columns:
                 chunk_df[col] = chunk_df[col].astype(str)
                 chunk_df[col] = chunk_df[col].replace({'nan': '', 'None': '', 'NaN': ''})
+            
+            # Patch identifier columns with leading-zero-preserved values
+            chunk_df = patch_chunk_identifier_columns(chunk_df, id_values, global_row_offset)
+            global_row_offset += len(chunk_data)
             
             # Process this chunk
             processed_chunk = process_single_sheet(chunk_df, cleaned_name, cutoff_date=cutoff_date)
@@ -673,6 +694,9 @@ def process_large_sheet_chunked(file_path, sheet_name, cleaned_name, chunk_size=
         for col in chunk_df.columns:
             chunk_df[col] = chunk_df[col].astype(str)
             chunk_df[col] = chunk_df[col].replace({'nan': '', 'None': '', 'NaN': ''})
+        
+        # Patch identifier columns with leading-zero-preserved values
+        chunk_df = patch_chunk_identifier_columns(chunk_df, id_values, global_row_offset)
         
         processed_chunk = process_single_sheet(chunk_df, cleaned_name, cutoff_date=cutoff_date)
         processed_chunks.append(processed_chunk)
@@ -853,6 +877,19 @@ def process_uploaded_file(upload_session_id, file_paths, original_filenames,
                         df[col] = df[col].astype(str)
                         df[col] = df[col].replace({'nan': '', 'None': '', 'NaN': ''})
                     
+                    # Preserve leading zeros on identifier columns (ACCOUNTNUMBER, CUSTOMERID, etc.)
+                    # Must run AFTER astype(str) and BEFORE preprocess_sheet_columns
+                    df, id_audit = apply_identifier_preservation(
+                        df, file_path, sheet_name, header_row
+                    )
+                    logger.info(
+                        f"[IDENTIFIER] '{sheet_name}' from {os.path.basename(file_path)}: "
+                        f"preserved={id_audit.get('preserved',0)}, "
+                        f"reconstructed_mask={id_audit.get('reconstructed_mask',0)}, "
+                        f"reconstructed_contract={id_audit.get('reconstructed_contract',0)}, "
+                        f"unresolved={id_audit.get('unresolved',0)}"
+                    )
+
                     # Preprocess: normalize columns with fuzzy mapping
                     preprocessed_df = preprocess_sheet_columns(df, cleaned_name)
                     preprocessed_dfs.append(preprocessed_df)
